@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- talwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@300;400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Manrope:wght@200..800&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Tiro+Bangla:ital@0;1&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="font">
+    <header>
+      <nav
+        class="flex md:flex-row justify-between items-center px-4 py-4 bg-[#15803d] max-w-[1920px] h-auto md:h-[88px]"
+      >
+        <!-- Logo -->
+        <div class="mb-2 md:mb-0">
+          <h1 class="text-lg md:text-xl font-bold text-white">Green Earth</h1>
+        </div>
+
+        <!-- Navigation -->
+        <div
+          class="mb-2 md:mb-0 flex-col justify-center items-center text-center"
+        >
+          <ul
+            class="flex md:flex-row justify-center items-center space-y-2 md:space-y-0 md:space-x-8 text-white text-[10px] space-x-1 md:text-base font-bold"
+          >
+            <li><a href="#">About</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Plant a Tree</a></li>
+          </ul>
+        </div>
+
+        <!-- Button -->
+        <div>
+          <button
+            class="w-[100px] h-[36px] md:w-[131px] md:h-[43px] rounded-2xl bg-[#facc15] text-[#15803d] text-sm md:text-base"
+          >
+            Plant a Tree
+          </button>
+        </div>
+      </nav>
+    </header>
+    <section
+      class="bg-[#cff0dc] w-full md:h-[360px] flex md:flex-row justify-center items-center md:py-0"
+    >
+      <!-- Left Image -->
+      <div class="flex-1 mb-4 md:mb-0 justify-center">
+        <img src="/assets/hero-leaf1.png" alt="" class="w-20 md:w-auto" />
+      </div>
+
+      <!-- Text -->
+      <div class="text-center flex-1 px-2">
+        <h1 class="text-[18px] md:text-5xl font-bold leading-snug">
+          Plant a Tree, Grow a Future
+        </h1>
+        <p class="text-[10px] md:text-base mt-2">
+          Join our mission to plant 1 million trees and make the Earth greener
+          for future generations.
+        </p>
+        <div>
+          <button
+            class="mt-6 w-[100px] h-[36px] md:w-[131px] md:h-[43px] rounded-2xl bg-[#facc15] text-[#15803d] text-sm md:text-base"
+          >
+            Plant a Tree
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Image -->
+      <div class="flex-1 mt-4 md:mt-0 justify-center">
+        <img src="./assets/hero-leaf2.png" alt="" class="w-20 md:w-auto" />
+      </div>
+    </section>
+    <section class="bg-[#f0fdf4]">
+      <h1 class="text-center pt-9 text-3xl">Choose Your Trees</h1>
+      <div class="border-2 grid grid-cols-[0.75fr_3fr_0.75fr] w-11/12 mx-auto">
+        <div class="border-2">
+          <h1 class="font-bold text-xl mb-3">Categories</h1>
+
+          <div id="category" class="mb-2">
+            <button
+              class="text-black font-medium text-left w-[100%] hover:text-white hover:bg-[#15803d]"
+            >
+              All Trees
+            </button>
+          </div>
+        </div>
+        <div class="border-2" id="card">
+          <div></div>
+        </div>
+        <div class="border-2"></div>
+      </div>
+    </section>
+    <script src="./index.js"></script>
+  </body>
+</html>
