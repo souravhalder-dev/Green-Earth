@@ -5,10 +5,40 @@ const localCategory = () => {
     .then((data) => displayCategroy(data.categories));
 };
 
+// all tree modal
+
+// modal-1
+const loaddital = async (id) => {
+  const url = `https://openapi.programming-hero.com/api/plant/${id}`;
+  const res = await fetch(url);
+  const detials = await res.json();
+  displayWorld(detials.plants);
+};
+const displayWorld = (detials) => {
+  const ditalsDisplay = document.getElementById("dietals-containner");
+  ditalsDisplay.innerHTML = `
+  <h1  class="text-sm font-bold mt-3">${detials.name}</h1>
+  <img class="w-full h-[178px]" src="${detials.image}" alt="" />
+  <h3 class="font-bold ">category:  ${detials.category}</h3>
+   <p class="font-bold text-base">Price:</p><span>৳ ${detials.price}</span>
+ <p class="font-bold text-base text-[#1f2937] mt-2">Description:
+                  ${detials.description}
+                </p>
+  `;
+  document.getElementById("my_modal_5").showModal();
+};
+
+// all tree remove active
+document.getElementById("treec").addEventListener("click", function () {
+  removeaActive(); // <-- remove active from all buttons
+  const aliment = document.getElementById("treec");
+  aliment.classList.add("active");
+});
+
 // remove active
 const removeaActive = () => {
   const catbtn = document.querySelectorAll(".cat-btn");
-  console.log(catbtn);
+
   catbtn.forEach((btn) => btn.classList.remove("active"));
 };
 // card
@@ -24,6 +54,11 @@ const localid = (id) => {
       displayCard(data.plants);
     });
 };
+
+// ******************
+
+// *******************************************
+
 // all tree
 const alltree = () => {
   const url = "https://openapi.programming-hero.com/api/plants";
@@ -40,12 +75,12 @@ const displayaallTree = (tree) => {
   for (const tr of tree) {
     const crCard = document.createElement("div");
     crCard.innerHTML = `
-     <section  class="w-full">
-              <div
-                class="w-full h-full bg-white rounded-lg shadow-sm p-4"
+     <section  class="w-full ">
+              <div id="allTree"
+                class="w-full h-full bg-white rounded-lg shadow-sm p-4 "
               >
                 <img class="w-full h-[178px]" src="${tr.image}" alt="" />
-                <h1 onclick="" class="text-sm font-bold mt-3">${tr.name}</h1>
+                <h1 onclick="load ()" class="text-sm font-bold mt-3">${tr.name}</h1>
                 <p class="text-xs font-semibold text-[#1f2937] mt-2">
                   ${tr.description}
                 </p>
@@ -69,29 +104,9 @@ const displayaallTree = (tree) => {
   }
 };
 alltree();
-// modal
-const loaddital = async (id) => {
-  const url = `https://openapi.programming-hero.com/api/plant/${id}`;
-  const res = await fetch(url);
-  const detials = await res.json();
-  displayWorld(detials.plants);
-};
-const displayWorld = (detials) => {
-  const ditalsDisplay = document.getElementById("dietals-containner");
-  ditalsDisplay.innerHTML = `
-  <h1  class="text-sm font-bold mt-3">${detials.name}</h1>
-  <img class="w-full h-[178px]" src="${detials.image}" alt="" />
-  <h3 class="   font-bold ">category:  ${detials.category}</h3>
-   <p class="font-bold text-base">Price:</p><p>৳ ${detials.price}</p>
- <p class="font-bold text-base text-[#1f2937] mt-2">Description:
-                  ${detials.description}
-                </p>
 
-  
-  
-  `;
-  document.getElementById("my_modal_5").showModal();
-};
+// modal
+
 // card
 const displayCard = (posts) => {
   const cards = document.getElementById("card");
@@ -102,7 +117,7 @@ const displayCard = (posts) => {
     crCard.innerHTML = `
      <section  class="w-full">
               <div
-                class="w-full h-full bg-white rounded-lg shadow-sm p-4"
+                class="w-full h-full bg-white rounded-lg shadow-sm p-4  "
               >
                 <img class="w-full h-[178px]" src="${post.image}" alt="" />
                 <h1 onclick="loaddital(${post.id})" class="text-sm font-bold mt-3">${post.name}</h1>
