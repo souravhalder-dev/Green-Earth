@@ -80,7 +80,7 @@ const displayaallTree = (tree) => {
                 class="w-full h-full bg-white rounded-lg shadow-sm p-4 "
               >
                 <img class="w-full h-[178px]" src="${tr.image}" alt="" />
-                <h1 onclick="load ()" class="text-sm font-bold mt-3">${tr.name}</h1>
+                <h1 onclick="load()" onclick="loaddital()" class="text-sm font-bold mt-3">${tr.name}</h1>
                 <p class="text-xs font-semibold text-[#1f2937] mt-2">
                   ${tr.description}
                 </p>
@@ -115,30 +115,33 @@ const displayCard = (posts) => {
   for (const post of posts) {
     const crCard = document.createElement("div");
     crCard.innerHTML = `
-     <section  class="w-full">
-              <div
-                class="w-full h-full bg-white rounded-lg shadow-sm p-4  "
-              >
-                <img class="w-full h-[178px]" src="${post.image}" alt="" />
-                <h1 onclick="loaddital(${post.id})" class="text-sm font-bold mt-3">${post.name}</h1>
-                <p class="text-xs font-semibold text-[#1f2937] mt-2">
-                  ${post.description}
-                </p>
-                <div class="flex justify-between mt-2">
-                  <h3
-                    class="bg-[#dcfce7] h-[28px] rounded-lg font-bold text-center"
-                  >
-                    ${post.category}
-                  </h3>
-                  <p class="font-bold text-base">৳${post.price}</p>
-                </div>
-                <button
-                  class="w-full h-[43px] text-center rounded-full bg-[#15803d] mt-3 text-white"
-                >
-                  Add to Cart
-                </button>
-              </div>
-            </section>
+     <section class="w-full">
+  <div class="w-full h-full bg-white rounded-lg shadow-sm p-4 crbtn">
+    <img class="w-full h-[178px] object-cover rounded-md" src="${post.image}" alt="" />
+    
+    <h1 onclick="loaddital(${post.id})" class="text-sm font-bold mt-3 break-words">
+      ${post.name}
+    </h1>
+
+    <p class="text-xs font-semibold text-[#1f2937] mt-2 break-words">
+      ${post.description}
+    </p>
+
+    <div class="flex flex-col sm:flex-row justify-between mt-2 gap-2">
+      <h3 class="bg-[#dcfce7] w-full sm:w-[60%] h-[30px] rounded-lg font-bold text-center flex items-center justify-center text-sm">
+        ${post.category}
+      </h3>
+      <p class="font-bold text-base text-center sm:text-right">৳${post.price}</p>
+    </div>
+
+    <button id="${post.id}" 
+      class="w-full h-[43px] text-center rounded-full bg-[#15803d] mt-3 text-white crbtn text-sm sm:text-base"
+    >
+      Add to Cart
+    </button>
+  </div>
+</section>
+
     `;
     cards.appendChild(crCard);
   }
@@ -158,3 +161,14 @@ const displayCategroy = (cats) => {
 };
 
 localCategory();
+
+const cartContainner = document.getElementById("yourcart");
+const cardContainner = document.getElementById("card");
+cardContainner.addEventListener("click", function (e) {
+  if (e.target.classList.contains("add-to-cart-btn")) {
+    const card = e.target.closest(".card");
+    const name = card.querySelector(".card-title").innerText;
+    const price = card.querySelector(".price span").innerText;
+    console.log(price);
+  }
+});

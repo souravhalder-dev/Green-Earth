@@ -21,6 +21,14 @@
       href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@300;400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Manrope:wght@200..800&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Tiro+Bangla:ital@0;1&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+    <!-- fontaswome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
   </head>
   <body class="font">
     <header>
@@ -87,34 +95,42 @@
       </div>
     </section>
     <section class="bg-[#f0fdf4]">
-      <h1 class="text-center pt-9 text-3xl">Choose Your Trees</h1>
+      <h1 class="text-center pt-20 pb-10 text-3xl text-[#1f2937] font-bold">
+        Choose Your Trees
+      </h1>
       <!-- cat -->
       <div
-        class="border-2 grid grid-cols-[0.75fr_3fr_0.75fr] gap-3 w-11/12 mx-auto"
+        class="grid grid-cols-1 md:grid-cols-[0.75fr_3fr_0.75fr] gap-3 w-11/12 mx-auto"
       >
         <!-- cat-1 -->
-        <div class="border-2 w-full h-[497px]">
+        <div class="w-full h-auto md:h-[497px]">
           <h1 class="font-bold text-xl mb-3">Categories</h1>
 
           <div id="category" class="mb-2">
             <button
               id="treec"
               onclick="alltree()"
-              class="text-black font-medium text-left w-[100%] hover:text-white hover:bg-[#15803d] cat-btn"
+              class="text-black font-medium text-left w-full hover:text-white hover:bg-[#15803d] cat-btn"
             >
               All Trees
             </button>
           </div>
         </div>
+
         <!-- card -->
         <div
-          class="border-2 grid grid-cols-3 w-full gap-5 h-full flex-1"
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 w-full gap-5 h-full flex-1"
           id="card"
         ></div>
+
         <!-- last -->
-        <div class="w-[250px] border-2 bg-white flex-1"></div>
+        <div class="w-full bg-white flex-1 shadow-sm">
+          <h1 class="text-center font-bold text-xl p-4">Your Cart</h1>
+          <div id="yourcart"></div>
+        </div>
       </div>
     </section>
+
     <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
       <div class="modal-box">
         <div id="dietals-containner"></div>
