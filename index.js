@@ -4,14 +4,94 @@ const localCategory = () => {
     .then((res) => res.json())
     .then((data) => displayCategroy(data.categories));
 };
+
+// remove active
+const removeaActive = () => {
+  const catbtn = document.querySelectorAll(".cat-btn");
+  console.log(catbtn);
+  catbtn.forEach((btn) => btn.classList.remove("active"));
+};
 // card
 const localid = (id) => {
   const url = `https://openapi.programming-hero.com/api/category/${id}`;
   fetch(url)
     .then((res) => res.json())
-    .then((data) => displayCard(data.plants));
+    .then((data) => {
+      const getbtn = document.getElementById(`cat-btn${id}`);
+      //   console.log(getbtn);
+      removeaActive();
+      getbtn.classList.add("active");
+      displayCard(data.plants);
+    });
 };
+// all tree
+const alltree = () => {
+  const url = "https://openapi.programming-hero.com/api/plants";
+  fetch(url)
+    .then((res) => res.json())
+    .then((data) => {
+      displayaallTree(data.plants);
+    });
+};
+const displayaallTree = (tree) => {
+  //   console.log(tree);
+  const ca = document.getElementById("card");
+  ca.innerHTML = "";
+  for (const tr of tree) {
+    const crCard = document.createElement("div");
+    crCard.innerHTML = `
+     <section  class="w-full">
+              <div
+                class="w-full h-full bg-white rounded-lg shadow-sm p-4"
+              >
+                <img class="w-full h-[178px]" src="${tr.image}" alt="" />
+                <h1 onclick="" class="text-sm font-bold mt-3">${tr.name}</h1>
+                <p class="text-xs font-semibold text-[#1f2937] mt-2">
+                  ${tr.description}
+                </p>
+                <div class="flex justify-between mt-2">
+                  <h3
+                    class="bg-[#dcfce7] h-[28px] rounded-lg font-bold text-center"
+                  >
+                    ${tr.category}
+                  </h3>
+                  <p class="font-bold text-base">৳${tr.price}</p>
+                </div>
+                <button
+                  class="w-full h-[43px] text-center rounded-full bg-[#15803d] mt-3 text-white"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </section>
+    `;
+    ca.appendChild(crCard);
+  }
+};
+alltree();
+// modal
+const loaddital = async (id) => {
+  const url = `https://openapi.programming-hero.com/api/plant/${id}`;
+  const res = await fetch(url);
+  const detials = await res.json();
+  displayWorld(detials.plants);
+};
+const displayWorld = (detials) => {
+  const ditalsDisplay = document.getElementById("dietals-containner");
+  ditalsDisplay.innerHTML = `
+  <h1  class="text-sm font-bold mt-3">${detials.name}</h1>
+  <img class="w-full h-[178px]" src="${detials.image}" alt="" />
+  <h3 class="   font-bold ">category:  ${detials.category}</h3>
+   <p class="font-bold text-base">Price:</p><p>৳ ${detials.price}</p>
+ <p class="font-bold text-base text-[#1f2937] mt-2">Description:
+                  ${detials.description}
+                </p>
 
+  
+  
+  `;
+  document.getElementById("my_modal_5").showModal();
+};
 // card
 const displayCard = (posts) => {
   const cards = document.getElementById("card");
@@ -20,12 +100,12 @@ const displayCard = (posts) => {
   for (const post of posts) {
     const crCard = document.createElement("div");
     crCard.innerHTML = `
-     <section class="w-full">
+     <section  class="w-full">
               <div
                 class="w-full h-full bg-white rounded-lg shadow-sm p-4"
               >
                 <img class="w-full h-[178px]" src="${post.image}" alt="" />
-                <h1 class="text-sm font-bold mt-3">${post.name}</h1>
+                <h1 onclick="loaddital(${post.id})" class="text-sm font-bold mt-3">${post.name}</h1>
                 <p class="text-xs font-semibold text-[#1f2937] mt-2">
                   ${post.description}
                 </p>
@@ -55,7 +135,7 @@ const displayCategroy = (cats) => {
   //   discat.innerHTML = "";
   cats.forEach((cat) => {
     const creste = document.createElement("div");
-    creste.innerHTML = `  <button  onclick="localid(${cat.id})" class="text-black text-left  hover:text-white font-medium w-[100%] hover:bg-[#15803d]">
+    creste.innerHTML = `  <button  id="cat-btn${cat.id}" onclick="localid(${cat.id})" class="text-black text-left  hover:text-white font-medium w-[100%] hover:bg-[#15803d] cat-btn">
               ${cat.category_name}
             </button>`;
     discat.appendChild(creste);
@@ -63,44 +143,3 @@ const displayCategroy = (cats) => {
 };
 
 localCategory();
-
-// // card
-// const localid = (id) => {
-//   const url = `https://openapi.programming-hero.com/api/categories/${id}`;
-//   fetch(url)
-//     .then((res) => res.json())
-//     .then((data) => {
-//         console.log(data); // Inspect structure
-//       displayCard(data); // Adjust if needed
-//     });
-// };
-
-// const displayCard = (cards) => {
-//   const cd = document.getElementById("card");
-//   cd.innerHTML = "";
-//   console.log(cards);
-//   cards.forEach((card) => {
-//     console.log(card);
-// const CareteCard = document.createElement("div");
-// CareteCard.innerHTML = `
-//   <section class="w-[330px] h-[373.8px] bg-white p-4">
-//     <img src="${card.image}" alt="${card.name}" />
-//     <h1 class="translate-x-4 font-bold">${card.name}</h1>
-//     <p class="text-[#1f2937] mt-3">${card.description}</p>
-//     <div class="flex justify-between mt-3">
-//       <button class="w-[86px] h-[28px] bg-[#dcfce7] rounded-sm">
-//         ${card.category}
-//       </button>
-//       <span>৳${card.price}</span>
-//     </div>
-//     <button class="bg-[#15803d] w-[298px] h-[42px] rounded-full mt-3">
-//       Add to Cart
-//     </button>
-//   </section>
-// `;
-//     // cd.appendChild(CareteCard);
-//   });
-// };
-
-// Example usage
-// localid('01'); // Replace with actual category ID
