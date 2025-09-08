@@ -1,4 +1,4 @@
-// ✅ Loading UI handler
+// Loading UI handler
 function loading(show, ref) {
   const categoryLoader = document.getElementById("category-loader");
   const cardLoader = document.getElementById("card-loader");
@@ -24,7 +24,7 @@ function loading(show, ref) {
   }
 }
 
-// ✅ Cart system
+// Cart system
 let cardData = [];
 
 async function cart(id) {
@@ -80,7 +80,7 @@ function displayCart(allCarts) {
   totalPrice.innerText = price;
 }
 
-// ✅ Category loading
+//  Category loading
 const localCategory = () => {
   loading(true, "cat");
   const url = "https://openapi.programming-hero.com/api/categories";
@@ -136,7 +136,7 @@ const localid = async (id) => {
     });
 };
 
-// ✅ Card rendering
+// Card rendering
 const displayCard = (posts) => {
   const cards = document.getElementById("card");
   cards.innerHTML = "";
