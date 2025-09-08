@@ -105,7 +105,13 @@
         <!-- cat-1 -->
         <div class="w-full h-auto md:h-[497px]">
           <h1 class="font-bold text-xl mb-3">Categories</h1>
-
+          <div id="category-loader">
+            <span class="loading loading-ball loading-xs"></span>
+            <span class="loading loading-ball loading-sm"></span>
+            <span class="loading loading-ball loading-md"></span>
+            <span class="loading loading-ball loading-lg"></span>
+            <span class="loading loading-ball loading-xl"></span>
+          </div>
           <div id="category" class="mb-2">
             <button
               id="treec"
@@ -117,10 +123,18 @@
         </div>
 
         <!-- card -->
+
         <div
           class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 w-full gap-5 h-full flex-1"
           id="card"
         ></div>
+        <div id="card-loader">
+          <span class="loading loading-ball loading-xs"></span>
+          <span class="loading loading-ball loading-sm"></span>
+          <span class="loading loading-ball loading-md"></span>
+          <span class="loading loading-ball loading-lg"></span>
+          <span class="loading loading-ball loading-xl"></span>
+        </div>
 
         <!-- last -->
         <div class="w-full bg-white flex-1 shadow-sm p-3">
@@ -138,6 +152,89 @@
       </div>
     </section>
 
+    <section class="mx-auto pt-24 pb-28 bg-[#f0fdf4]">
+      <h1 class="text-center mx-auto w-6/12 font-bold text-3xl">
+        About the Campaign
+      </h1>
+      <div class="w-6/12 flex justify-center items-center mx-auto gap-7 mt-10">
+        <div class="w-6/12 flex-1">
+          <img src="./assets/about.png" alt="" />
+        </div>
+        <div class="w-11/12 flex-1">
+          <p class="text-gray-500">
+            Green Earth is a global tree plantation initiative dedicated to
+            fighting climate change. Since our start, we’ve planted over 500,000
+            trees worldwide. By joining our campaign, you help restore forests,
+            create habitats for wildlife, and combat global warming.
+          </p>
+          <ul class="text-gray-500 list-disc list-inside pt-5">
+            <li>Restoration of natural habitats</li>
+            <li>Improvement of air quality</li>
+            <li>Support for local communities</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-24 pb-28 bg-[#cff0dc]">
+      <h1 class="text-center text-3xl font-bold mb-10">Our Impact</h1>
+      <div class="father flex justify-center gap-10 flex-wrap">
+        <div
+          class="text-center h-[156px] bg-white w-[300px] p-10 rounded shadow"
+        >
+          <h1 class="text-[#15803d] text-2xl font-bold">500K+</h1>
+          <p class="text-gray-500">Trees Planted</p>
+        </div>
+        <div
+          class="text-center h-[156px] bg-white w-[300px] p-10 rounded shadow"
+        >
+          <h1 class="text-[#15803d] text-2xl font-bold">120+</h1>
+          <p class="text-gray-500">Communities Involved</p>
+        </div>
+        <div
+          class="text-center h-[156px] bg-white w-[300px] p-10 rounded shadow"
+        >
+          <h1 class="text-[#15803d] text-2xl font-bold">30+</h1>
+          <p class="text-gray-500">Countries Reached</p>
+        </div>
+      </div>
+    </section>
+    <section class="bg-[#166534] pb-28">
+      <h1 class="text-center text-2xl font-bold text-white pt-28">
+        Plant a Tree Today
+      </h1>
+      <div class="mx-auto justify-center flex items-center w-6/12 pt-10">
+        <div class="w-6/12 bg-[#15803d] p-4">
+          <input
+            type="text"
+            placeholder="Your Name"
+            class="input input-neutral w-full"
+          />
+          <br />
+          <input
+            type="text"
+            placeholder="Your Email Address"
+            class="input input-neutral w-full mt-3"
+          />
+          <br />
+          <select class="select select-neutral w-full mt-3">
+            <option disabled selected>Number of Trees</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+          </select>
+          <br />
+          <button class="btn btn-warning w-full mt-3">Donate Now</button>
+        </div>
+      </div>
+    </section>
+    <!-- footer -->
+    <footer
+      class="h-20 bg-[#14532d] mx-auto text-center font-semibold text-base text-white flex justify-center items-center"
+    >
+      <h1>© 2025 Green Earth. All Rights Reserved.</h1>
+    </footer>
+    <!--  -->
     <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
       <div class="modal-box">
         <div id="dietals-containner"></div>
