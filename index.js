@@ -1,3 +1,65 @@
+let cardData = [];
+async function cart(id) {
+  const response = await fetch(
+    `https://openapi.programming-hero.com/api/plant/${id}`
+  );
+  const data = await response.json();
+  // console.log(data.plants);
+  const currentData = data.plants;
+  const currentIndex = cardData.findIndex((el) => el.id === currentData.id);
+  if (currentIndex === -1) {
+    const dataQ = { ...currentData, quantity: 1 };
+    cardData.push(dataQ);
+  } else {
+    cardData[currentIndex].quantity += 1;
+  }
+
+  displayCart(cardData);
+}
+
+// deleted x
+async function deletedCard(id) {
+  // Actually update cardData with the filtered result
+  cardData = cardData.filter((el) => el.id !== id);
+
+  // Call displayCart with updated cardData
+  displayCart(cardData);
+}
+
+function displayCart(allCarts) {
+  console.log(allCarts);
+  const cartdiv = document.getElementById("yourcart");
+
+  cartdiv.innerHTML = " ";
+
+  allCarts.forEach((cart) => {
+    const carteE = document.createElement("div");
+    carteE.innerHTML = `
+      <div class="flex justify-between items-center bg-green-50 p-2 mb-2">
+        <div>
+          <h2 class="font-bold text-base">${cart.name}</h2>
+          <p class="text-gray-400">৳${cart.price} x ${cart.quantity}</p>
+        </div>
+        <div>
+          <p onclick="deletedCard(${cart.id})" class="hover:text-red-500 hover:cursor-pointer">x</p>
+        </div>
+      </div>
+    `;
+    cartdiv.appendChild(carteE);
+  });
+
+  let price = 0;
+  const totalPrice = document.getElementById("price");
+  totalPrice.innerText = 0;
+  for (const item of cardData) {
+    const totalSinglePrice = item.price * item.quantity;
+    price += totalSinglePrice;
+  }
+  totalPrice.innerText = price;
+}
+
+// deletedCard()
+
 const localCategory = () => {
   const url = "https://openapi.programming-hero.com/api/categories";
   fetch(url)
@@ -5,7 +67,91 @@ const localCategory = () => {
     .then((data) => displayCategroy(data.categories));
 };
 
-// all tree modal
+const displayCategroy = (cats) => {
+  const discat = document.getElementById("category");
+  discat.innerHTML = "";
+
+  // Add All Tree button
+  const alltreebtn = document.createElement("div");
+  alltreebtn.innerHTML = `
+    <button id="cat-btnalltree" onclick="localid('alltree')" class="text-black text-left hover:text-white font-medium w-[100%] hover:bg-[#15803d] cat-btn">
+      All tree
+    </button>`;
+  discat.appendChild(alltreebtn);
+
+  // Add other category buttons
+  cats.forEach((cat) => {
+    const creste = document.createElement("div");
+    creste.innerHTML = `
+      <button id="cat-btn${cat.id}" onclick="localid('${cat.id}')" class="text-black text-left hover:text-white font-medium w-[100%] hover:bg-[#15803d] cat-btn">
+        ${cat.category_name}
+      </button>`;
+    discat.appendChild(creste);
+  });
+};
+
+const localid = async (id) => {
+  let url;
+  if (id === "alltree") {
+    url = "https://openapi.programming-hero.com/api/plants";
+  } else {
+    url = `https://openapi.programming-hero.com/api/category/${id}`;
+  }
+
+  fetch(url)
+    .then((res) => res.json())
+    .then((data) => {
+      const getbtn = document.getElementById(`cat-btn${id}`);
+      removeaActive();
+      getbtn?.classList.add("active");
+      displayCard(data.plants);
+    })
+    .catch((err) => {
+      console.error("Fetch error:", err);
+    });
+};
+
+// Make sure you have removeaActive() and displayCard() functions defined!
+
+// card
+const displayCard = (posts) => {
+  const cards = document.getElementById("card");
+
+  cards.innerHTML = "";
+  for (const post of posts) {
+    const crCard = document.createElement("div");
+    crCard.innerHTML = `
+     <section class="w-full">
+  <div class="w-full h-full bg-white rounded-lg shadow-sm p-4 crbtn">
+    <img class="w-full h-[178px] object-cover rounded-md" src="${post.image}" alt="" />
+    
+    <h1 onclick="loaddital(${post.id})" class="text-sm font-bold mt-3 break-words">
+      ${post.name}
+    </h1>
+
+    <p class="text-xs font-semibold text-[#1f2937] mt-2 break-words">
+      ${post.description}
+    </p>
+
+    <div class="flex flex-col sm:flex-row justify-between mt-2 gap-2">
+      <h3 class="bg-[#dcfce7] w-full sm:w-[60%] h-[30px] rounded-lg font-bold text-center flex items-center justify-center text-sm">
+        ${post.category}
+      </h3>
+      <p class="font-bold text-base text-center sm:text-right">৳${post.price}</p>
+    </div>
+
+    <button onclick="cart(${post.id})"
+      class="w-full h-[43px] text-center rounded-full bg-[#15803d] mt-3 text-white crbtn text-sm sm:text-base"
+    >
+      Add to Cart
+    </button>
+  </div>
+</section>
+
+    `;
+    cards.appendChild(crCard);
+  }
+};
 
 // modal-1
 const loaddital = async (id) => {
@@ -41,134 +187,6 @@ const removeaActive = () => {
 
   catbtn.forEach((btn) => btn.classList.remove("active"));
 };
-// card
-const localid = (id) => {
-  const url = `https://openapi.programming-hero.com/api/category/${id}`;
-  fetch(url)
-    .then((res) => res.json())
-    .then((data) => {
-      const getbtn = document.getElementById(`cat-btn${id}`);
-      //   console.log(getbtn);
-      removeaActive();
-      getbtn.classList.add("active");
-      displayCard(data.plants);
-    });
-};
-
-// ******************
-
-// *******************************************
-
-// all tree
-const alltree = () => {
-  const url = "https://openapi.programming-hero.com/api/plants";
-  fetch(url)
-    .then((res) => res.json())
-    .then((data) => {
-      displayaallTree(data.plants);
-    });
-};
-const displayaallTree = (tree) => {
-  //   console.log(tree);
-  const ca = document.getElementById("card");
-  ca.innerHTML = "";
-  for (const tr of tree) {
-    const crCard = document.createElement("div");
-    crCard.innerHTML = `
-     <section  class="w-full ">
-              <div id="allTree"
-                class="w-full h-full bg-white rounded-lg shadow-sm p-4 "
-              >
-                <img class="w-full h-[178px]" src="${tr.image}" alt="" />
-                <h1 onclick="load()" onclick="loaddital()" class="text-sm font-bold mt-3">${tr.name}</h1>
-                <p class="text-xs font-semibold text-[#1f2937] mt-2">
-                  ${tr.description}
-                </p>
-                <div class="flex justify-between mt-2">
-                  <h3
-                    class="bg-[#dcfce7] h-[28px] rounded-lg font-bold text-center"
-                  >
-                    ${tr.category}
-                  </h3>
-                  <p class="font-bold text-base">৳${tr.price}</p>
-                </div>
-                <button
-                  class="w-full h-[43px] text-center rounded-full bg-[#15803d] mt-3 text-white"
-                >
-                  Add to Cart
-                </button>
-              </div>
-            </section>
-    `;
-    ca.appendChild(crCard);
-  }
-};
-alltree();
-
-// modal
-
-// card
-const displayCard = (posts) => {
-  const cards = document.getElementById("card");
-
-  cards.innerHTML = "";
-  for (const post of posts) {
-    const crCard = document.createElement("div");
-    crCard.innerHTML = `
-     <section class="w-full">
-  <div class="w-full h-full bg-white rounded-lg shadow-sm p-4 crbtn">
-    <img class="w-full h-[178px] object-cover rounded-md" src="${post.image}" alt="" />
-    
-    <h1 onclick="loaddital(${post.id})" class="text-sm font-bold mt-3 break-words">
-      ${post.name}
-    </h1>
-
-    <p class="text-xs font-semibold text-[#1f2937] mt-2 break-words">
-      ${post.description}
-    </p>
-
-    <div class="flex flex-col sm:flex-row justify-between mt-2 gap-2">
-      <h3 class="bg-[#dcfce7] w-full sm:w-[60%] h-[30px] rounded-lg font-bold text-center flex items-center justify-center text-sm">
-        ${post.category}
-      </h3>
-      <p class="font-bold text-base text-center sm:text-right">৳${post.price}</p>
-    </div>
-
-    <button id="${post.id}" 
-      class="w-full h-[43px] text-center rounded-full bg-[#15803d] mt-3 text-white crbtn text-sm sm:text-base"
-    >
-      Add to Cart
-    </button>
-  </div>
-</section>
-
-    `;
-    cards.appendChild(crCard);
-  }
-};
-
-// category
-const displayCategroy = (cats) => {
-  const discat = document.getElementById("category");
-  //   discat.innerHTML = "";
-  cats.forEach((cat) => {
-    const creste = document.createElement("div");
-    creste.innerHTML = `  <button  id="cat-btn${cat.id}" onclick="localid(${cat.id})" class="text-black text-left  hover:text-white font-medium w-[100%] hover:bg-[#15803d] cat-btn">
-              ${cat.category_name}
-            </button>`;
-    discat.appendChild(creste);
-  });
-};
 
 localCategory();
-
-const cartContainner = document.getElementById("yourcart");
-const cardContainner = document.getElementById("card");
-cardContainner.addEventListener("click", function (e) {
-  if (e.target.classList.contains("add-to-cart-btn")) {
-    const card = e.target.closest(".card");
-    const name = card.querySelector(".card-title").innerText;
-    const price = card.querySelector(".price span").innerText;
-    console.log(price);
-  }
-});
+localid("alltree");

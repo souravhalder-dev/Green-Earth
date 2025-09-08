@@ -109,7 +109,6 @@
           <div id="category" class="mb-2">
             <button
               id="treec"
-              onclick="alltree()"
               class="text-black font-medium text-left w-full hover:text-white hover:bg-[#15803d] cat-btn"
             >
               All Trees
@@ -124,9 +123,17 @@
         ></div>
 
         <!-- last -->
-        <div class="w-full bg-white flex-1 shadow-sm">
+        <div class="w-full bg-white flex-1 shadow-sm p-3">
           <h1 class="text-center font-bold text-xl p-4">Your Cart</h1>
-          <div id="yourcart"></div>
+          <div id="yourcart"><p>no cart</p></div>
+          <!-- 2 -->
+          <div class="p-5">
+            <hr class="text-gray-300" />
+            <div class="flex justify-between items-center">
+              <h2 class="font-bold text-base">Total:</h2>
+              <p class="font-bold text-base">৳<span id="price">0</span></p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
