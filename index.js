@@ -15,7 +15,7 @@ function loading(show, ref) {
     mainCard.classList.toggle("hidden", show);
   }
 
-  // Optional fallback: if ref is not given, hide all loaders
+  //
   if (!ref) {
     categoryLoader.classList.add("hidden");
     mainCategory.classList.remove("hidden");
@@ -188,12 +188,18 @@ const loadDetail = async (id) => {
 const displayDetail = (details) => {
   const detailsDisplay = document.getElementById("details-container");
   detailsDisplay.innerHTML = `
-    <h1 class="text-sm font-bold mt-3">${details.name}</h1>
-    <img class="w-full h-[178px]" src="${details.image}" alt="" />
-    <h3 class="font-bold">Category: ${details.category}</h3>
-    <p class="font-bold text-base">Price: ৳${details.price}</p>
-    <p class="font-bold text-base text-[#1f2937] mt-2">Description: ${details.description}</p>
-  `;
+  <h1 class="text-sm font-bold mt-3">${details.name}</h1>
+  <img class="w-full h-[178px]" src="${details.image}" alt="" />
+
+  <h3><span class="font-bold">Category:</span> ${details.category}</h3>
+
+  <p><span class="font-bold text-base">Price:</span> ৳${details.price}</p>
+
+  <p class="mt-2 text-[#1f2937]">
+    <span class="font-bold text-base">Description:</span> ${details.description}
+  </p>
+`;
+
   document.getElementById("my_modal_5").showModal();
 };
 
